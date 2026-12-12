@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; background: #f6f4ef; color: #222; }
+header { background: #17324f; color: #fff; padding: 24px; }
+header h1 { margin: 0 0 6px; }
+header .sub { margin: 0; opacity: .85; }
+header .sim { margin: 10px 0 0; background: #b7791f; display: inline-block; padding: 6px 10px; border-radius: 6px; }
+.tabs { display: flex; gap: 6px; padding: 12px 24px 0; flex-wrap: wrap; }
+.tabs button { border: 1px solid #c9c2b4; background: #fff; padding: 9px 14px; border-radius: 8px 8px 0 0; cursor: pointer; font-size: 15px; }
+.tabs button.active { background: #17324f; color: #fff; border-color: #17324f; }
+main { padding: 20px 24px 40px; max-width: 1000px; }
+.tab { display: none; }
+.tab.active { display: block; }
+.card { background: #fff; border: 1px solid #ddd6c8; border-radius: 10px; padding: 16px; margin: 12px 0; }
+.card h3 { margin-top: 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+label { display: block; margin: 8px 0; font-size: 14px; }
+input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #bbb; border-radius: 6px; font-size: 14px; }
+input[type="checkbox"] { width: auto; }
+button { background: #17324f; color: #fff; border: 0; padding: 9px 14px; border-radius: 7px; cursor: pointer; font-size: 14px; margin: 4px 4px 4px 0; }
+button:hover { background: #24486e; }
+.row { margin: 10px 0; }
+.pill { background: #e8e2d4; border-radius: 20px; padding: 2px 9px; font-size: 12px; }
+.pill.on { background: #cfe8c9; }
+.pill.off { background: #f3d2c2; }
+.body { white-space: pre-wrap; background: #f9f7f2; border: 1px solid #eee; border-radius: 6px; padding: 10px; }
+.result pre, pre { background: #1e1e1e; color: #d6ffd6; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+.stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+.stat { background: #fff; border: 1px solid #ddd6c8; border-radius: 10px; padding: 14px 18px; text-align: center; }
+.stat strong { display: block; font-size: 26px; }
+.stat span { font-size: 13px; color: #666; }
+code { background: #eee9dd; padding: 1px 5px; border-radius: 4px; }

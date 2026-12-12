@@ -1,0 +1,117 @@
+/* Plugin Harbor Business Cards — card rendering CSS.
+   Shared by the live preview and the print-ready export page.
+   Card trim size: 3.5in x 2in. In the preview the card is scaled to fit;
+   in the export page it is rendered at true size (3.75in x 2.25in with bleed).
+   Colors come from CSS variables set inline per card. */
+.bc-card {
+  width: 3.5in;
+  height: 2in;
+  background: var(--bc-bg, #fff);
+  color: var(--bc-text, #111827);
+  font-family: var(--bc-body-font, 'Helvetica Neue', Arial, sans-serif);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+  flex: none;
+}
+.bc-front-inner, .bc-back-inner {
+  width: 100%;
+  height: 100%;
+  padding: .22in .28in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.bc-top { display: flex; gap: .18in; align-items: flex-start; }
+.bc-identity { min-width: 0; }
+.bc-name {
+  font-family: var(--bc-name-font);
+  font-size: .26in;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--bc-primary);
+}
+.bc-harbor-line .bc-name, .bc-harbor-line .bc-title, .bc-harbor-line .bc-company,
+.bc-harbor-line .bc-contact { color: #fff; }
+.bc-title {
+  font-size: .13in;
+  margin-top: .04in;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--bc-accent);
+}
+.bc-company {
+  font-size: .14in;
+  margin-top: .03in;
+  font-weight: 600;
+}
+.bc-tagline {
+  font-style: italic;
+  font-size: .13in;
+  color: var(--bc-accent);
+  margin-top: .06in;
+}
+.bc-rule {
+  height: 2px;
+  background: var(--bc-accent);
+  width: .55in;
+  margin: .08in 0;
+}
+.bc-harbor-line .bc-rule { background: var(--bc-accent); }
+.bc-contact { font-size: .115in; line-height: 1.55; }
+.bc-contact-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Monogram disc */
+.bc-monogram {
+  width: .52in; height: .52in; border-radius: 50%;
+  border: 2px solid var(--bc-accent);
+  color: var(--bc-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--bc-name-font);
+  font-size: .2in; font-weight: 700; letter-spacing: .03em;
+  flex: none;
+}
+.bc-harbor-line .bc-monogram { color: #c9a227; border-color: #c9a227; }
+.bc-studio-bold .bc-monogram-front {
+  background: var(--bc-primary); color: #fff; border-color: var(--bc-primary);
+}
+
+/* Template variations */
+.bc-classic-serif .bc-front-inner { text-align: center; align-items: center; }
+.bc-classic-serif .bc-top { flex-direction: column; align-items: center; text-align: center; }
+.bc-classic-serif .bc-rule { margin-left: auto; margin-right: auto; }
+.bc-classic-serif .bc-contact { text-align: center; }
+.bc-classic-serif .bc-name { font-size: .3in; font-weight: 400; letter-spacing: .05em; }
+.bc-classic-serif .bc-company { font-style: italic; font-weight: 400; }
+
+.bc-modern-minimal .bc-name { font-size: .24in; letter-spacing: -.01em; }
+.bc-modern-minimal .bc-rule { width: 100%; height: 3px; }
+
+.bc-studio-bold .bc-front-inner { padding: 0; flex-direction: row; }
+.bc-studio-bold .bc-top { flex-direction: column; padding: .22in .2in; background: var(--bc-primary); color: #fff; width: 1.05in; flex: none; justify-content: center; }
+.bc-studio-bold .bc-top .bc-name { color: #fff; font-size: .2in; writing-mode: horizontal-tb; }
+.bc-studio-bold .bc-top .bc-title { display: none; }
+.bc-studio-bold .bc-top .bc-company { display: none; }
+.bc-studio-bold .bc-front-inner > .bc-rule, .bc-studio-bold .bc-front-inner > .bc-contact {
+  margin-left: .2in; margin-right: .2in;
+}
+.bc-studio-bold .bc-front-inner > .bc-contact { padding-bottom: .22in; }
+.bc-studio-bold .bc-front-inner > .bc-rule { margin-top: .22in; }
+
+.bc-warm-craft .bc-name { font-size: .27in; font-weight: 400; font-style: italic; }
+.bc-warm-craft .bc-rule { background: var(--bc-accent); width: .4in; }
+
+/* Back of card — monogram + company + tagline, centered */
+.bc-back-inner { align-items: center; justify-content: center; text-align: center; gap: .08in; }
+.bc-back-inner .bc-monogram { width: .62in; height: .62in; font-size: .24in; }
+.bc-back-company {
+  font-family: var(--bc-name-font);
+  font-size: .2in; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.bc-back-tagline { font-style: italic; font-size: .13in; opacity: .85; }
+.bc-harbor-line .bc-back-company, .bc-harbor-line .bc-back-tagline { color: #fff; }
+
+/* Preview scaling: the UI shows cards at a comfortable size */
+.bc-preview-scale .bc-card { transform-origin: top left; }

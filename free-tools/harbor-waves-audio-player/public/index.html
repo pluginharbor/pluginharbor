@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugin Harbor — Harbor Waves Audio Player</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>🌊 Harbor Waves Audio Player</h1>
+  <p class="sub">Plugin Harbor · plugin #140 · <strong>FREE</strong> — a drop-in audio player for posts and pages. Play, pause, seek, volume, playlist. Free forever, no trial, no paywall.</p>
+  <p class="sim">⚠️ Demo preview: tracks are demo titles with a synthesized tone preview in your browser (Web Audio) — no audio files shipped, no copyrighted music.</p>
+</header>
+<main>
+  <section class="card" id="player">
+    <h2 id="now-playing">—</h2>
+    <p id="player-state" class="muted">Paused · 0:00</p>
+    <div class="row">
+      <button id="btn-prev">⏮ Prev</button>
+      <button id="btn-play">▶ Play</button>
+      <button id="btn-pause">⏸ Pause</button>
+      <button id="btn-stop">⏹ Stop</button>
+      <button id="btn-next">Next ⏭</button>
+    </div>
+    <label>Seek <input id="seek" type="range" min="0" max="120" value="0" step="1"></label>
+    <label>Volume <input id="volume" type="range" min="0" max="100" value="80"></label>
+    <p class="muted">Free freebie — drop it into any post or page. No account, no trial, no paywall.</p>
+  </section>
+  <section><h2>Playlist</h2><div id="tracks"></div>
+    <form id="form-track" class="card"><h3>Add a track</h3><label>Title <input id="trk-title" required></label><label>Artist <input id="trk-artist" value="Harbor Waves (demo)"></label><label>Duration (seconds) <input id="trk-duration" type="number" value="120" required></label><label>Tone (Hz) <input id="trk-tone" type="number" value="440"></label><button>Add track</button></form></section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

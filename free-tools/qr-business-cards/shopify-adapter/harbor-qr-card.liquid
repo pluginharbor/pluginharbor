@@ -1,0 +1,55 @@
+{% comment %}
+  Plugin Harbor — QR Digital Business Card (Shopify section)
+  Thin adapter: all card logic, QR encoding and scan counting live in the
+  standalone Plugin Harbor QR Cards core. This section only renders a card's
+  QR code and link by fetching the core API in the visitor's browser.
+  Settings: core URL + card code (from the core dashboard, e.g. AB12CD34).
+  Requires the core service running (see README.md in the plugin folder).
+{% endcomment %}
+<div class="phq-qr-card" data-core-url="{{ section.settings.core_url }}" data-code="{{ section.settings.card_code }}">
+  <div class="phq-qr-card__inner">
+    <div class="phq-qr-card__qr"></div>
+    <p class="phq-qr-card__name"></p>
+    <p class="phq-qr-card__link"></p>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var core = (root.dataset.coreUrl || '').replace(/\/$/, '');
+  var code = (root.dataset.code || '').trim().toUpperCase();
+  var qrBox = root.querySelector('.phq-qr-card__qr');
+  var nameEl = root.querySelector('.phq-qr-card__name');
+  var linkEl = root.querySelector('.phq-qr-card__link');
+  if (!core || !code) {
+    nameEl.textContent = 'Add your Plugin Harbor core URL and card code in this section’s settings.';
+    return;
+  }
+  fetch(core + '/api/cards/' + encodeURIComponent(code))
+    .then(function (r) { if (!r.ok) throw new Error('card not found'); return r.json(); })
+    .then(function (card) {
+      qrBox.innerHTML = '<img src="' + core + '/api/cards/' + encodeURIComponent(card.code) + '/qr.svg" alt="QR code for ' + card.name + '" width="220" height="220" loading="lazy">';
+      nameEl.innerHTML = '<strong>' + card.name + '</strong>' + (card.title ? ' · ' + card.title : '');
+      linkEl.innerHTML = '<a href="' + card.shareUrl + '">View my digital card</a> · Scan the code to meet me.';
+    })
+    .catch(function () {
+      nameEl.textContent = 'Card not found — check the code and that the core is running.';
+    });
+})();
+</script>
+<style>
+  .phq-qr-card{text-align:center;padding:16px}
+  .phq-qr-card__qr img{display:block;margin:0 auto}
+  .phq-qr-card__name{margin:10px 0 4px}
+  .phq-qr-card__link{margin:0;font-size:.9em}
+</style>
+{% schema %}
+{
+  "name": "Harbor QR Card",
+  "settings": [
+    { "type": "text", "id": "core_url", "label": "Core URL", "default": "http://localhost:8089" },
+    { "type": "text", "id": "card_code", "label": "Card code", "info": "The 8-character code from the core dashboard, e.g. AB12CD34." }
+  ],
+  "presets": [{ "name": "Harbor QR Card" }]
+}
+{% endschema %}

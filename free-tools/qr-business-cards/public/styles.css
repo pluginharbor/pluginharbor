@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#faf6ef;color:#2b2118}
+header{background:#7c4a2d;color:#fff;padding:24px}
+header h1{margin:0;font-size:26px}
+header .sub{margin:8px 0 0;opacity:.9;max-width:640px}
+nav{margin-top:16px;display:flex;gap:8px}
+nav button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:8px 16px;cursor:pointer;font-size:14px}
+nav button.active{background:#fff;color:#7c4a2d;font-weight:bold}
+main{max-width:860px;margin:0 auto;padding:24px}
+h2{border-bottom:2px solid #e8dcc8;padding-bottom:8px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+form label{font-size:14px;color:#7c6a55;display:flex;flex-direction:column;gap:4px}
+form input{padding:10px;border:1px solid #d8cbb2;border-radius:8px;font-size:15px;font-family:inherit;background:#fffdf8}
+form button[type=submit]{grid-column:1/-1;background:#7c4a2d;color:#fff;border:0;border-radius:10px;padding:12px;font-size:16px;cursor:pointer}
+.msg{grid-column:1/-1;color:#2e7d32;margin:0}
+.muted{color:#a08b6f}
+.card{display:flex;gap:20px;background:#fffdf8;border:1px solid #e8dcc8;border-radius:16px;padding:18px;margin:0 0 16px}
+.card .qr{flex:0 0 180px}
+.card .qr img{width:180px;height:180px;display:block}
+.card h3{margin:0 0 4px;font-size:20px}
+.card p{margin:4px 0}
+.card .code{font-size:13px;color:#8a7a63}
+.card .link a{color:var(--brand,#7c4a2d);word-break:break-all;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row button,.row .btn{background:#f6efe2;border:1px solid #e8dcc8;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:13px;color:#2b2118;text-decoration:none}
+.row button.danger{color:#b3261e}
+.edit-form{grid-template-columns:1fr 1fr;margin-top:12px}
+.stats{display:flex;gap:16px;margin:16px 0}
+.stat{background:#fffdf8;border:1px solid #e8dcc8;border-radius:12px;padding:16px 22px;text-align:center}
+.stat strong{display:block;font-size:28px}
+.stat span{font-size:13px;color:#8a7a63}
+@media (max-width:640px){.card{flex-direction:column}form{grid-template-columns:1fr}}

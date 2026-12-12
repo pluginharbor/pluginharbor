@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugin Harbor — Business Cards</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/card.css">
+</head>
+<body>
+<header>
+  <h1>Plugin Harbor — Business Cards</h1>
+  <p>Cards made with care, right inside your site or shop. Pick a template, make it yours, print it.</p>
+</header>
+<main>
+  <section class="panel" aria-label="Card editor">
+    <h2>Your card</h2>
+    <label for="f-name">Name</label>
+    <input id="f-name" type="text" value="Mara Sol">
+    <label for="f-title">Title</label>
+    <input id="f-title" type="text" value="Owner &amp; Head Baker">
+    <label for="f-company">Business</label>
+    <input id="f-company" type="text" value="Golden Crumb Bakery">
+    <label for="f-tagline">Tagline (back of card)</label>
+    <input id="f-tagline" type="text" value="Baked at dawn, gone by noon.">
+    <label for="f-phone">Phone</label>
+    <input id="f-phone" type="tel" value="(555) 014-8890">
+    <label for="f-email">Email</label>
+    <input id="f-email" type="email" value="hello@goldencrumb.example">
+    <label for="f-website">Website</label>
+    <input id="f-website" type="text" value="goldencrumb.example">
+    <label for="f-address">Address</label>
+    <input id="f-address" type="text" value="12 Harbor Lane, Suite 4">
+    <label for="f-logo">Monogram (2 letters)</label>
+    <input id="f-logo" type="text" maxlength="2" value="GC">
+
+    <h2 style="margin-top:20px">Brand colors</h2>
+    <div class="color-row">
+      <div><input id="c-primary" type="color" value="#1f2a37"><span>Main</span></div>
+      <div><input id="c-accent" type="color" value="#8a6d3b"><span>Accent</span></div>
+      <div><input id="c-background" type="color" value="#fdfcf8"><span>Paper</span></div>
+      <div><input id="c-text" type="color" value="#1f2a37"><span>Text</span></div>
+    </div>
+    <p class="note">Colors follow the template until you change one — then the card is yours.</p>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="btn-save">Save design</button>
+      <button class="btn-gold" id="btn-export">Print-ready export</button>
+      <button class="btn-ghost" id="btn-new">Start fresh</button>
+    </div>
+    <div class="status" id="status" role="status"></div>
+
+    <div class="saved">
+      <h2>Saved designs</h2>
+      <div id="saved-list"><p class="note">No saved designs yet — build one and save it.</p></div>
+    </div>
+  </section>
+
+  <section aria-label="Templates and preview">
+    <div class="panel" style="margin-bottom:18px">
+      <h2>Templates — pick a feel</h2>
+      <div class="templates" id="templates"></div>
+    </div>
+    <div class="preview-stage">
+      <div>
+        <div class="preview-label">Front</div>
+        <div id="preview-front"></div>
+      </div>
+      <div>
+        <div class="preview-label">Back</div>
+        <div id="preview-back"></div>
+      </div>
+      <p class="note" style="text-align:center">Live preview — every keystroke updates the card.<br>
+      Export gives you a print-ready page: 3.5 × 2 in trim, 0.125 in bleed, safe-area guide, front and back.</p>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

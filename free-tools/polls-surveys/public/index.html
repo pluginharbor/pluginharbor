@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plugin Harbor — Polls &amp; Surveys</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>🗳️ Polls &amp; Surveys</h1>
+  <p class="sub">Plugin Harbor · plugin #88 · Quick shareable votes and short surveys — results shown honestly, from recorded votes only.</p>
+  <p class="sim">⚠️ Demo: in-memory only. Results are computed only from votes and responses actually recorded here — never invented.</p>
+</header>
+<nav class="tabs">
+  <button data-tab="dashboard" class="active">Dashboard</button>
+  <button data-tab="polls">Polls</button>
+  <button data-tab="surveys">Surveys</button>
+  <button data-tab="public">Public results</button>
+</nav>
+<main>
+  <section id="tab-dashboard" class="tab active">
+    <h2>Dashboard</h2>
+    <p>Every number below is computed from recorded votes and responses only.</p>
+    <div id="dashboard"></div>
+    <div class="row"><button id="btn-refresh-dash">Refresh</button></div>
+  </section>
+  <section id="tab-polls" class="tab">
+    <h2>Polls</h2>
+    <p>One vote per visitor. A duplicate vote is rejected with 409. Closing a poll freezes its results — no more votes are accepted.</p>
+    <div id="polls"></div>
+    <form id="form-poll" class="card">
+      <h3>New poll</h3>
+      <label>Question <input id="poll-question" required></label>
+      <label>Options — one per line, 2–6 <textarea id="poll-options" rows="4" required>Glass Olive Oil Sprayer
+Ceramic Butter Dish</textarea></label>
+      <button type="submit">Create poll</button>
+    </form>
+    <form id="form-vote" class="card">
+      <h3>Vote</h3>
+      <label>Poll <select id="vote-poll"></select></label>
+      <label>Your visitor id <input id="vote-visitor" value="visitor-you" required></label>
+      <label>Option <select id="vote-option"></select></label>
+      <button type="submit">Vote</button>
+    </form>
+    <div id="vote-result" class="result"></div>
+  </section>
+  <section id="tab-surveys" class="tab">
+    <h2>Surveys</h2>
+    <p>Multi-question surveys: choice, rating (1–5), or free text. Required questions must be answered. One response per visitor.</p>
+    <div id="surveys"></div>
+    <form id="form-survey" class="card">
+      <h3>New survey (one required choice question + one optional text question)</h3>
+      <label>Title <input id="survey-title" required></label>
+      <label>Choice question <input id="survey-q1" value="How was your visit overall?" required></label>
+      <label>Choice options (comma-separated) <input id="survey-q1-opts" value="Great, Good, Okay, Poor"></label>
+      <label>Text question (optional) <input id="survey-q2" value="Anything else you want to tell us?"></label>
+      <button type="submit">Create survey</button>
+    </form>
+    <div id="survey-result" class="result"></div>
+  </section>
+  <section id="tab-public" class="tab">
+    <h2>Public results</h2>
+    <p>The shareable results view: aggregate counts and percentages only — no visitor ids are ever shown. Free-text survey answers are not shown publicly.</p>
+    <div class="row"><button id="btn-refresh-public">Refresh public results</button></div>
+    <div id="public-results"></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link-in-Bio — Plugin Harbor #28</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>🔗 Link-in-Bio <span class="tag">#28</span></h1>
+  <p class="sub">One link page per profile — wired into our own Harbor tools. Test mode only: no real payments, no live bookings, nothing listed or promoted.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>New profile</h2>
+    <form id="profile-form">
+      <label>Slug (unique, lowercase) <input name="slug" placeholder="mara-sol" required></label>
+      <label>Name <input name="name" placeholder="Mara Sol" required></label>
+      <label>Bio <textarea name="bio" rows="2" placeholder="Singer, songwriter, dreamer of songs."></textarea></label>
+      <label>Avatar URL (optional) <input name="avatar" placeholder="https://…"></label>
+      <label>Theme <select name="theme" id="theme-select"></select></label>
+      <button type="submit">Create profile</button>
+    </form>
+    <p id="profile-msg" class="msg"></p>
+  </section>
+
+  <section class="card">
+    <h2>Profiles</h2>
+    <div id="profile-list"><p class="muted">Loading…</p></div>
+  </section>
+
+  <section class="card" id="editor" hidden>
+    <h2>Editing: <span id="editor-name"></span> <a id="public-link" target="_blank" rel="noopener">View public page ↗</a></h2>
+    <div class="tabs">
+      <button data-tab="links" class="active">Links</button>
+      <button data-tab="analytics">Analytics</button>
+      <button data-tab="waitlist">Waitlist</button>
+      <button data-tab="bookings">Bookings</button>
+    </div>
+
+    <div id="tab-links" class="tab">
+      <h3>Add a link</h3>
+      <form id="link-form">
+        <label>Type
+          <select name="type" id="link-type">
+            <option value="link">Plain link (external URL)</option>
+            <option value="social">Social profile (external URL)</option>
+            <option value="product">Product / shop (#22 — test checkout)</option>
+            <option value="booking">Booking (#1 — test slots)</option>
+            <option value="membership">Membership (#2 — test signup)</option>
+            <option value="waitlist">Waitlist signup</option>
+          </select>
+        </label>
+        <label>Title <input name="title" placeholder="My new single" required></label>
+        <label id="url-label">URL <input name="url" placeholder="https://example.com"></label>
+        <label id="target-label" hidden>Harbor tool target <select name="targetId" id="target-select"></select></label>
+        <label>Icon label <input name="icon" placeholder="🎵"></label>
+        <label>Show from <input type="date" name="showFrom"></label>
+        <label>Show until <input type="date" name="showUntil"></label>
+        <button type="submit">Add link</button>
+      </form>
+      <p id="link-msg" class="msg"></p>
+      <h3>Links in order</h3>
+      <div id="link-list"></div>
+    </div>
+
+    <div id="tab-analytics" class="tab" hidden>
+      <div id="analytics"></div>
+    </div>
+
+    <div id="tab-waitlist" class="tab" hidden>
+      <div id="waitlist"></div>
+    </div>
+
+    <div id="tab-bookings" class="tab" hidden>
+      <div id="bookings"></div>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

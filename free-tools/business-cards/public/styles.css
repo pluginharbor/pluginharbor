@@ -1,0 +1,37 @@
+/* Plugin Harbor Business Cards — demo UI */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Helvetica Neue', Arial, sans-serif; background: #f4f1ea; color: #1f2937; }
+header { background: #0b2a4a; color: #fff; padding: 18px 24px; }
+header h1 { margin: 0; font-family: Georgia, serif; font-size: 22px; letter-spacing: .02em; }
+header p { margin: 4px 0 0; opacity: .85; font-size: 13px; }
+main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 40px; display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+.panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.panel h2 { margin: 0 0 12px; font-size: 15px; font-family: Georgia, serif; }
+label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; color: #374151; }
+input[type=text], input[type=email], input[type=url], input[type=tel], select {
+  width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; font-family: inherit;
+}
+input[type=color] { width: 44px; height: 30px; padding: 0; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; }
+.color-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.color-row div { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #6b7280; }
+button { cursor: pointer; border: 0; border-radius: 6px; padding: 9px 14px; font-size: 14px; font-weight: 600; }
+.btn-primary { background: #0b2a4a; color: #fff; }
+.btn-gold { background: #c9a227; color: #1f2937; }
+.btn-ghost { background: #e5e7eb; color: #1f2937; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.templates { display: grid; gap: 8px; }
+.tpl { border: 2px solid #e5e7eb; border-radius: 8px; padding: 10px 12px; cursor: pointer; text-align: left; background: #fff; width: 100%; }
+.tpl.selected { border-color: #c9a227; background: #fffbeb; }
+.tpl b { display: block; font-size: 14px; }
+.tpl span { font-size: 12px; color: #6b7280; line-height: 1.4; display: block; margin-top: 2px; }
+.preview-wrap { display: flex; flex-direction: column; gap: 18px; }
+.preview-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6b7280; }
+.preview-stage { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 22px; align-items: center; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.preview-stage .bc-card { transform: scale(1.15); transform-origin: center; margin: 12px 0; }
+.saved { margin-top: 18px; }
+.saved-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #e5e7eb; border-radius: 8px; margin-top: 8px; background: #fff; font-size: 13px; }
+.saved-item .actions { display: flex; gap: 6px; }
+.saved-item button { padding: 5px 9px; font-size: 12px; }
+.note { font-size: 12px; color: #6b7280; line-height: 1.5; margin-top: 12px; }
+.status { font-size: 13px; margin-top: 10px; min-height: 18px; color: #065f46; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }

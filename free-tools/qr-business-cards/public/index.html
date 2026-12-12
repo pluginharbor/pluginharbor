@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Digital Business Cards — Plugin Harbor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>📇 QR Digital Business Cards</h1>
+  <p class="sub">A card you can hold, a scan that feels like meeting the person. The QR never changes — edit the card behind it any time.</p>
+  <nav>
+    <button data-tab="cards" class="active">My Cards</button>
+    <button data-tab="analytics">Scan Analytics</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-cards">
+    <h2>Make a new card</h2>
+    <form id="card-form">
+      <label>Name * <input name="name" required placeholder="Mara Sol"></label>
+      <label>Title <input name="title" placeholder="Singer &amp; Songwriter"></label>
+      <label>Company <input name="company" placeholder="Harbor Music"></label>
+      <label>Something warm to say <input name="tagline" placeholder="Lovely to meet you — let's make something beautiful."></label>
+      <label>Phone <input name="phone" placeholder="+1 555 010 2030"></label>
+      <label>Email <input name="email" type="email" placeholder="mara@harbor.example"></label>
+      <label>Website <input name="website" placeholder="https://marasol.example"></label>
+      <label>Instagram <input name="instagram" placeholder="@marasol"></label>
+      <label>LinkedIn <input name="linkedin" placeholder="marasol"></label>
+      <label>X <input name="x" placeholder="@marasol"></label>
+      <label>Brand color <input name="color" type="color" value="#7c4a2d"></label>
+      <button type="submit">Create card + QR code</button>
+      <p id="form-msg" class="msg"></p>
+    </form>
+    <h2>Your cards</h2>
+    <div id="card-list"><p class="muted">No cards yet — make your first one above.</p></div>
+  </section>
+
+  <section id="tab-analytics" hidden>
+    <h2>Scan analytics</h2>
+    <div id="stats" class="stats"></div>
+    <h3>Top cards</h3>
+    <div id="top-cards"></div>
+    <h3>Recent scans</h3>
+    <div id="recent-scans"></div>
+  </section>
+
+  <section id="tab-settings" hidden>
+    <h2>Settings</h2>
+    <form id="settings-form">
+      <label>Site name <input name="siteName"></label>
+      <label>Base URL (what QR codes point at) <input name="baseUrl"></label>
+      <p class="muted">Changing the base URL re-encodes every QR code — old printed codes will point at the old address. Change it before you print.</p>
+      <label>Default brand color <input name="defaultColor" type="color"></label>
+      <button type="submit">Save settings</button>
+      <p id="settings-msg" class="msg"></p>
+    </form>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
