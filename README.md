@@ -1,16 +1,17 @@
-## Hi there 👋
+# Plugin Harbor
 
-<!--
-**pluginharbor/pluginharbor** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Welcome to Plugin Harbor — tools for small businesses. Try them free, right now.
 
-Here are some ideas to get you started:
+Visit the Harbor: https://deft-hummingbird-6c7cb1.netlify.app/
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Tools to try
+
+- [Waves](https://deft-hummingbird-6c7cb1.netlify.app/)
+- [Business Cards](https://deft-hummingbird-6c7cb1.netlify.app/)
+- [QR codes](https://deft-hummingbird-6c7cb1.netlify.app/)
+- [Link-in-Bio](https://deft-hummingbird-6c7cb1.netlify.app/)
+- [Polls](https://deft-hummingbird-6c7cb1.netlify.app/)
+
+Find us on YouTube: [@pluginharbor](https://www.youtube.com/@pluginharbor)
+
+— Management
